@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Diff a .env file against its .env.example, audit it for leaked secrets, and generate a sanitized .env.example. Runs entirely in your browser with no network access.">
+<title>EnvGuard - .env Schema Diff &amp; Secret Hygiene</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>EnvGuard <span class="sub">.env schema diff &amp; secret hygiene</span></h1>
+  <p class="privacy" id="privacy-note">100% local: your .env text never leaves this page. The page cannot make network requests (<code>connect-src 'none'</code>), and values are masked in every finding.</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="h-audit">
+    <h2 id="h-audit" class="sr-only">Diff and audit</h2>
+    <div class="row">
+      <span class="label">Samples:</span>
+      <button class="chip" type="button" data-preset="drifted">Drifted Production .env</button>
+      <button class="chip" type="button" data-preset="clean">Clean Synchronized .env</button>
+      <button class="chip" type="button" data-preset="syntax">Syntax &amp; Quote Errors</button>
+    </div>
+
+    <div class="editors">
+      <div class="editor">
+        <div class="row tight">
+          <label class="label" for="env-input">Your <code>.env</code> file</label>
+          <input id="env-name" type="text" value=".env" maxlength="80" spellcheck="false" autocomplete="off" aria-label="Name of the .env file (names containing prod are treated as production)">
+        </div>
+        <textarea id="env-input" spellcheck="false" autocomplete="off" rows="16" placeholder="NODE_ENV=production&#10;PORT=3000&#10;API_TOKEN=..."></textarea>
+      </div>
+      <div class="editor">
+        <div class="row tight"><label class="label" for="example-input">Schema: <code>.env.example</code> (optional)</label></div>
+        <textarea id="example-input" spellcheck="false" autocomplete="off" rows="16" placeholder="NODE_ENV=production&#10;PORT=3000&#10;API_TOKEN=REPLACE_ME"></textarea>
+      </div>
+    </div>
+    <p id="size-note" class="note" hidden></p>
+
+    <div class="row summary">
+      <span id="badge-error" class="badge error" role="status">0 Errors</span>
+      <span id="badge-warning" class="badge warning" role="status">0 Warnings</span>
+      <span id="badge-info" class="badge info" role="status">0 Info</span>
+      <span id="summary-text" class="muted"></span>
+    </div>
+
+    <h2>Findings <span class="muted small">(values masked)</span></h2>
+    <p id="findings-empty" class="empty">Paste a .env file or pick a sample to begin.</p>
+    <div class="table-wrap">
+      <table id="findings-table" hidden>
+        <thead><tr><th scope="col">Line</th><th scope="col">Severity</th><th scope="col">Code</th><th scope="col">Key</th><th scope="col">Masked value</th><th scope="col">Detail</th></tr></thead>
+        <tbody id="findings-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-example">
+    <h2 id="h-example">Sanitized <code>.env.example</code></h2>
+    <p class="muted">Every value is replaced by a safe placeholder chosen from the key name and value type. No original value and no comment is kept.</p>
+    <div class="row">
+      <button id="btn-sanitize" class="btn" type="button">Generate from .env</button>
+      <button id="btn-sync" class="btn secondary" type="button">Add missing keys to .env.example</button>
+      <button id="btn-copy-example" class="btn secondary" type="button">Copy</button>
+      <button id="btn-download-example" class="btn secondary" type="button">Download .env.example</button>
+    </div>
+    <pre id="example-out" class="out" aria-label="Sanitized .env.example output"></pre>
+  </section>
+
+  <section class="panel" aria-labelledby="h-report">
+    <h2 id="h-report">Markdown audit report</h2>
+    <div class="row">
+      <button id="btn-copy-md" class="btn secondary" type="button">Copy Markdown</button>
+      <button id="btn-download-md" class="btn secondary" type="button">Download .md</button>
+      <span id="export-status" class="muted" role="status"></span>
+    </div>
+    <pre id="md-preview" class="out" aria-label="Markdown report preview"></pre>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>Zero egress.</strong> Analysis runs in this tab only. The page ships a Content Security Policy with <code>connect-src 'none'</code>, loads no external scripts, fonts or images, and writes nothing except the files you choose to download.</p>
+  <p><strong>Same engine, more visible here.</strong> This demo runs the parser, drift engine and secret scanner from the EnvGuard &amp; Schema Diff VS Code extension. In the extension the secret scanner and placeholder and type-mismatch checks are part of Pro; here you can try them without installing anything.</p>
+  <p><strong>The VS Code extension</strong> (EnvGuard &amp; Schema Diff) has a free linter for syntax, duplicate keys and <code>.env</code> vs <code>.env.example</code> diffs, plus a one-time $19 Pro tier with a multi-environment drift matrix, the 44-rule secret scanner, typed schema generation (TypeScript, Zod, Pydantic) and SARIF export. It is not yet published on the Marketplace, so there is no install link here.</p>
+  <p><strong>Open source and disclosure.</strong> MIT licensed: <a href="https://github.com/loaitayem/envguard-schema-diff" rel="noopener">github.com/loaitayem/envguard-schema-diff</a>. This project was built with AI-assisted engineering and checked with automated tests.</p>
+</footer>
+<script src="./core-bundle.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
