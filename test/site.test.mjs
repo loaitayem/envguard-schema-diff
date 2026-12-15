@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { buildBundle, findCoreDir } from '../scripts/bundle-core.mjs';
 import { scan } from '../scripts/hygiene.mjs';
 
+const GUARDSUITE_ANCHOR = /<a href="https:\/\/loaitayem\.(?:github\.io\/guardsuite-cli\/|itch\.io\/guardsuite-cli)" rel="noopener">/g;
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const core = require('../core-bundle.js');
@@ -211,7 +213,7 @@ test('index.html: exact strict CSP with connect-src none, one meta, no inline sc
 
 test('assets use relative ./ paths only so /envguard-schema-diff/ works like /', () => {
   const html = read('index.html');
-  const refs = [...html.matchAll(/\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => !/^https:\/\/github\.com\/loaitayem\/envguard-schema-diff$/.test(u));
+  const refs = [...html.replace(GUARDSUITE_ANCHOR, '<a>').matchAll(/\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => !/^https:\/\/github\.com\/loaitayem\/envguard-schema-diff$/.test(u));
   assert.deepEqual(refs.sort(), ['./app.js', './core-bundle.js', './style.css', 'data:,']);
   assert.ok(!/(?:src|href)="\//.test(html), 'root-absolute path found');
   assert.ok(!/url\(\s*['"]?\//.test(read('style.css')));
@@ -224,9 +226,10 @@ test('no HTML-injection sink and no dynamic code in shipped code', () => {
   }
 });
 
-test('zero external resources: only the repository link, no CDN, no other URL in HTML, CSS or app.js', () => {
+test('zero external resources: only approved outbound links, no CDN, no other URL in HTML, CSS or app.js', () => {
   for (const f of ['index.html', 'style.css', 'app.js']) {
-    const urls = (read(f).match(/https?:\/\/[^\s"'<)]+/g) || []).filter((u) => !u.startsWith('https://github.com/loaitayem/envguard-schema-diff'));
+    const source = f === 'index.html' ? read(f).replace(GUARDSUITE_ANCHOR, '<a>') : read(f);
+    const urls = (source.match(/https?:\/\/[^\s"'<)]+/g) || []).filter((u) => !u.startsWith('https://github.com/loaitayem/envguard-schema-diff'));
     assert.deepEqual(urls, [], f);
   }
   assert.doesNotMatch(read('app.js'), /\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource/);
@@ -265,4 +268,14 @@ test('hygiene: under 180 KB on disk, zero node_modules, HYGIENE_CLEAN', () => {
   assert.deepEqual(problems, []);
   const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts/hygiene.mjs')], { encoding: 'utf8' });
   assert.match(out, /^HYGIENE_CLEAN/);
+});
+
+test('footer shows one GuardSuite line with two ordinary links', () => {
+  const footer = read('index.html').match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? '';
+  const line = [
+    '<p>Part of GuardSuite: six offline audits for a repository.',
+    '<a href="https://loaitayem.github.io/guardsuite-cli/" rel="noopener">Free playground</a>.',
+    '<a href="https://loaitayem.itch.io/guardsuite-cli" rel="noopener">Pro command line tool, $29 one-time</a>.</p>',
+  ].join(' ');
+  assert.equal(footer.replace(/\s+/g, ' ').split(line).length - 1, 1);
 });

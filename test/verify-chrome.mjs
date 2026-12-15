@@ -301,7 +301,11 @@ async function runMount(cdp, url, label, state) {
   assert.equal(xss.pwned, 0, 'script executed from untrusted input');
   assert.equal(xss.imgs, 0, 'untrusted <img> became a DOM element');
   assert.equal(xss.scripts, 2, 'only the two bundled scripts exist');
-  assert.deepEqual(xss.links, ['https://github.com/loaitayem/envguard-schema-diff']);
+  assert.deepEqual(xss.links, [
+    'https://github.com/loaitayem/envguard-schema-diff',
+    'https://loaitayem.github.io/guardsuite-cli/',
+    'https://loaitayem.itch.io/guardsuite-cli',
+  ]);
   assert.equal(xss.shown, true, 'payload should be shown as plain text');
   assert.ok(xss.md.includes('\\<img src=x'), 'markdown escapes the payload');
   assert.ok(!xss.masked.some((m) => m.includes('onerror')), 'hostile values stay masked');
