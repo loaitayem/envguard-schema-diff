@@ -4,6 +4,19 @@ Paste a `.env` file and, optionally, its `.env.example`. EnvGuard shows what dri
 
 **Live demo:** https://loaitayem.github.io/envguard-schema-diff/
 
+## In VS Code: free and Pro
+
+The free extension checks one `.env` against its `.env.example` as you type: syntax, duplicate keys, missing and undocumented keys, with quick fixes. That part stays free and never touches the network.
+
+**EnvGuard Pro, $19 once** adds what you need when there is more than one environment:
+- a drift matrix across every `.env*` file in the folder (example, local, staging, production), redacted;
+- type mismatches and leftover placeholders (`CHANGEME`, `TODO`) between environments;
+- a 44-rule secret scanner plus an entropy check on keys named `*_SECRET`, `*_KEY`, `*_TOKEN`;
+- typed config generated from your keys: TypeScript `env.d.ts`, Zod, Python Pydantic;
+- a SARIF export for GitHub code scanning.
+
+[Install EnvGuard from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=loaitayem.envguard-schema-diff) · [Buy Pro ($19, one-time)](https://buy.polar.sh/polar_cl_cZ1H0hsfnoYsp7YD7iL7YB8eN1DElkReVuG3O1rJMgG). Pro activation needs extension version 1.0.2 or later: run **EnvGuard: Activate / Manage Pro License** and paste the key from your receipt. The only network call Pro makes is the license check with Polar.
+
 ## Why you can paste a real `.env` here
 
 - The page ships a Content Security Policy with `connect-src 'none'`, so the browser itself blocks any network request from the page. Open the dev tools Network tab and watch it stay empty.
