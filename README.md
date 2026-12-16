@@ -15,7 +15,7 @@ The free extension checks one `.env` against its `.env.example` as you type: syn
 - typed config generated from your keys: TypeScript `env.d.ts`, Zod, Python Pydantic;
 - a SARIF export for GitHub code scanning.
 
-[Install EnvGuard from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=loaitayem.envguard-schema-diff) · [Buy Pro ($19, one-time)](https://buy.polar.sh/polar_cl_cZ1H0hsfnoYsp7YD7iL7YB8eN1DElkReVuG3O1rJMgG). Pro activation needs extension version 1.0.2 or later: run **EnvGuard: Activate / Manage Pro License** and paste the key from your receipt. The only network call Pro makes is the license check with Polar.
+[Install EnvGuard from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=loaitayem.envguard-schema-diff) · [Buy Pro ($19, one-time)](https://buy.polar.sh/polar_cl_cZ1H0hsfnoYsp7YD7iL7YB8eN1DElkReVuG3O1rJMgG). Pro activation needs extension version 1.0.2 or later; until the Marketplace shows it, install the [1.0.2 file from Releases](https://github.com/loaitayem/envguard-schema-diff/releases/tag/v1.0.2) with Install from VSIX. Then run **EnvGuard: Activate / Manage Pro License** and paste the key from your receipt. The only network call Pro makes is the license check with Polar.
 
 ## Why you can paste a real `.env` here
 
