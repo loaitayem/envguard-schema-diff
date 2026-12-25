@@ -65,7 +65,7 @@ This project was built with AI-assisted engineering, then checked with automated
 
 ## License
 
-MIT, see `LICENSE`.
+Free to use, not to resell. See `LICENSE`.
 
 ## Scan a whole repository
 

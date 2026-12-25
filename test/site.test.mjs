@@ -243,7 +243,7 @@ test('every id used by app.js exists in index.html', () => {
   for (const id of ids) assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
 });
 
-test('footer is truthful: local-only claim, AI disclosure, MIT repo link, real store links only', () => {
+test('footer is truthful: local-only claim, AI disclosure, repo link, real store links only', () => {
   const html = read('index.html');
   assert.match(html, /connect-src 'none'/);
   assert.match(html, /AI-assisted/);
@@ -253,9 +253,9 @@ test('footer is truthful: local-only claim, AI disclosure, MIT repo link, real s
   assert.match(html, /https:\/\/buy\.polar\.sh\/polar_cl_cZ1H0hsfnoYsp7YD7iL7YB8eN1DElkReVuG3O1rJMgG/);
 });
 
-test('README and LICENSE: MIT, live demo URL, AI-assisted disclosure, local test instructions', () => {
+test('README and LICENSE: free to use, not to resell, live demo URL, AI-assisted disclosure, local test instructions', () => {
   const readme = read('README.md');
-  assert.match(read('LICENSE'), /^MIT License/);
+  assert.match(read('LICENSE'), /^Free to use, not to resell/);
   assert.ok(readme.includes('https://loaitayem.github.io/envguard-schema-diff/'));
   assert.match(readme, /AI-assisted/);
   assert.match(readme, /node --test test\/site\.test\.mjs/);

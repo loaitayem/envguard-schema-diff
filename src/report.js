@@ -32,7 +32,7 @@ function toMarkdown(result) {
     }
   }
   out.push('');
-  out.push('Values are masked. Generated locally in the browser by EnvGuard (MIT); nothing was uploaded.');
+  out.push('Values are masked. Generated locally in the browser by EnvGuard; nothing was uploaded.');
   return out.join('\n') + '\n';
 }
 
