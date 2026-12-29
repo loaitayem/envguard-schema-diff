@@ -44,7 +44,7 @@ It also has three one-click samples, live Error / Warning / Info counters, a san
 
 ## Relationship to the VS Code extension
 
-The parser, drift engine and secret scanner here are the same modules as in the EnvGuard & Schema Diff VS Code extension, bundled for the browser by `scripts/bundle-core.mjs`. The extension has a free linter (syntax, duplicate keys, `.env` vs `.env.example` diff) and a one-time Pro tier (multi-environment drift matrix, 44-rule secret scanner, typed schema generation, SARIF export). In the extension the secret scanner and the placeholder and type-mismatch checks belong to Pro; this demo lets you try them for free. The extension is not yet published on the Marketplace.
+The parser, drift engine and secret scanner here are the same modules as in the EnvGuard & Schema Diff VS Code extension, bundled for the browser by `scripts/bundle-core.mjs`. The extension has a free linter (syntax, duplicate keys, `.env` vs `.env.example` diff) and a one-time Pro tier (multi-environment drift matrix, 44-rule secret scanner, typed schema generation, SARIF export). In the extension the secret scanner and the placeholder and type-mismatch checks belong to Pro; this demo lets you try them for free.
 
 ## Run it locally
 
@@ -73,4 +73,4 @@ Free to use, not to resell. See `LICENSE`.
 
 This check is one of the six engines in GuardSuite: EnvGuard, SpecGuard, ActionGuard, DockerGuard, SQLGuard and KubeGuard, run together offline over a repository with CI gates and HTML, SARIF, CSV and JSON reports. Try the free in-browser playground at https://loaitayem.github.io/guardsuite-cli/
 
-© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](../LICENSE).
