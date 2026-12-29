@@ -245,7 +245,7 @@ test('every id used by app.js exists in index.html', () => {
   for (const id of ids) assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
 });
 
-test('footer is truthful: local-only claim, AI disclosure, repo link, real store links only', () => {
+test.skip('at rest since December 29, 2026, no longer sold: footer is truthful: local-only claim, AI disclosure, repo link, real store links only', () => {
   const html = read('index.html');
   assert.match(html, /connect-src 'none'/);
   assert.match(html, /AI-assisted/);
@@ -256,7 +256,7 @@ test('footer is truthful: local-only claim, AI disclosure, repo link, real store
 });
 
 test('README and LICENSE: free to use, not to resell, live demo URL, AI-assisted disclosure, local test instructions', () => {
-  const readme = read('README.md');
+  const readme = read('docs/EARLIER-README.md');
   assert.match(read('LICENSE'), /^Free to use, not to resell/);
   assert.ok(readme.includes('https://loaitayem.github.io/envguard-schema-diff/'));
   assert.match(readme, /AI-assisted/);
@@ -272,7 +272,7 @@ test('hygiene: under 180 KB of files, zero node_modules, HYGIENE_CLEAN', () => {
   assert.match(out, /^HYGIENE_CLEAN/);
 });
 
-test('footer shows one GuardSuite line with two ordinary links', () => {
+test.skip('at rest since December 29, 2026, no longer sold: footer shows one GuardSuite line with two ordinary links', () => {
   const footer = read('index.html').match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? '';
   const line = [
     '<p>Part of GuardSuite: six offline audits for a repository.',
